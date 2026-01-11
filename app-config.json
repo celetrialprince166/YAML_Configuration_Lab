@@ -1,0 +1,228 @@
+{
+  "application": {
+    "name": "my-web-app",
+    "version": "2.5.1",
+    "description": "Multi-tenant SaaS Platform",
+    "multiline_description": "This is a multi-line string\nthat preserves line breaks\nand formatting exactly as written.\n",
+    "folded_description": "This is a folded string where line breaks are converted to spaces for better readability in code.\n",
+    "null_value": null,
+    "empty_value": null,
+    "nullable_string": ""
+  },
+  "numeric_values": {
+    "integer_positive": 8080,
+    "integer_negative": -500,
+    "float_decimal": 3.14159,
+    "float_negative": -45.67,
+    "scientific_notation": 15000000000,
+    "hex_number": 255,
+    "octal_number": 420
+  },
+  "boolean_values": {
+    "boolean_true": true,
+    "boolean_false": false,
+    "yes_value": true,
+    "no_value": false,
+    "on_value": true,
+    "off_value": false
+  },
+  "features": [
+    "authentication",
+    "authorization",
+    "payment_processing",
+    "analytics",
+    "reporting"
+  ],
+  "environments": [
+    "development",
+    "staging",
+    "production",
+    "testing"
+  ],
+  "mixed_array": [
+    "string_value",
+    42,
+    3.14,
+    true,
+    null
+  ],
+  "matrix": [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+  ],
+  "server_config": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "timeout": 30.5,
+    "ssl_enabled": true,
+    "max_connections": 1000
+  },
+  "quick_config": {
+    "host": "localhost",
+    "port": 3000,
+    "debug": false
+  },
+  "database": {
+    "primary": {
+      "engine": "mysql",
+      "host": "db-primary.example.com",
+      "port": 3306,
+      "credentials": {
+        "username": "admin",
+        "password": "securepass123",
+        "use_ssl": true
+      }
+    },
+    "replica": {
+      "engine": "mysql",
+      "host": "db-replica.example.com",
+      "port": 3306,
+      "credentials": {
+        "username": "readonly",
+        "password": "readonlypass",
+        "use_ssl": true
+      }
+    }
+  },
+  "users": [
+    {
+      "name": "John Doe",
+      "email": "john@example.com",
+      "role": "admin",
+      "active": true,
+      "permissions": [
+        "read",
+        "write",
+        "delete"
+      ]
+    },
+    {
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "role": "user",
+      "active": true,
+      "permissions": [
+        "read"
+      ]
+    },
+    {
+      "name": "Bob Johnson",
+      "email": "bob@example.com",
+      "role": "guest",
+      "active": false,
+      "permissions": []
+    }
+  ],
+  "api_endpoints": [
+    {
+      "path": "/api/v1/users",
+      "method": "GET",
+      "authentication": "required",
+      "rate_limit": 100,
+      "handlers": [
+        "validate_request",
+        "check_permissions",
+        "process_data"
+      ]
+    },
+    {
+      "path": "/api/v1/users",
+      "method": "POST",
+      "authentication": "required",
+      "rate_limit": 50,
+      "handlers": [
+        "validate_request",
+        "validate_data",
+        "create_user"
+      ]
+    }
+  ],
+  "monitoring": {
+    "enabled": true,
+    "interval": 60,
+    "threshold": 85.5,
+    "alert_channels": [
+      "email",
+      "slack",
+      "sms"
+    ],
+    "metrics": {
+      "cpu": {
+        "enabled": true,
+        "threshold": 80.0,
+        "tags": [
+          "production",
+          "critical"
+        ]
+      },
+      "memory": {
+        "enabled": true,
+        "threshold": 90.0,
+        "tags": [
+          "production",
+          "critical"
+        ]
+      },
+      "disk": {
+        "enabled": false,
+        "threshold": null,
+        "tags": []
+      }
+    },
+    "notification_recipients": [
+      {
+        "name": "DevOps Team",
+        "email": "devops@example.com",
+        "priority": "high"
+      },
+      {
+        "name": "On-Call Engineer",
+        "email": "oncall@example.com",
+        "priority": "critical"
+      }
+    ]
+  },
+  "cache": {
+    "enabled": true,
+    "strategy": "redis",
+    "ttl": 3600,
+    "servers": [
+      {
+        "host": "cache-01.example.com",
+        "port": 6379,
+        "weight": 1,
+        "health_check": true
+      },
+      {
+        "host": "cache-02.example.com",
+        "port": 6379,
+        "weight": 1,
+        "health_check": true
+      }
+    ],
+    "fallback": {
+      "enabled": false,
+      "strategy": null
+    }
+  },
+  "defaults": {
+    "timeout": 30,
+    "retries": 3,
+    "ssl": true
+  },
+  "service_a": {
+    "timeout": 30,
+    "retries": 3,
+    "ssl": true,
+    "name": "service-a",
+    "port": 8080
+  },
+  "service_b": {
+    "timeout": 30,
+    "retries": 3,
+    "ssl": true,
+    "name": "service-b",
+    "port": 8081
+  }
+}

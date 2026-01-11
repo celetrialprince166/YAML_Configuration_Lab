@@ -1,0 +1,224 @@
+# Advanced YAML Configuration - Demonstrating All Data Types
+# This file showcases strings, numbers, booleans, null, arrays, and dictionaries
+
+# ============================================
+# BASIC DATA TYPES
+# ============================================
+
+# String types
+application:
+  name: my-web-app                           # String: Simple string value
+  version: "2.5.1"                           # String: Quoted string (optional for simple strings)
+  description: "Multi-tenant SaaS Platform"  # String: Quoted string with spaces
+  multiline_description: |                   # String: Multi-line block scalar (literal)
+    This is a multi-line string
+    that preserves line breaks
+    and formatting exactly as written.
+  folded_description: >                      # String: Folded block scalar (replaces line breaks with spaces)
+    This is a folded string where
+    line breaks are converted to spaces
+    for better readability in code.
+  null_value: null                           # Null: Explicit null value
+  empty_value: ~                             # Null: Alternative null syntax (tilde)
+  nullable_string: ""                        # String: Empty string (different from null)
+
+# Numeric types
+numeric_values:
+  integer_positive: 8080                     # Integer: Positive whole number
+  integer_negative: -500                     # Integer: Negative whole number
+  float_decimal: 3.14159                     # Float: Decimal number
+  float_negative: -45.67                     # Float: Negative decimal
+  scientific_notation: 1.5e+10               # Float: Scientific notation (15000000000)
+  hex_number: 0xFF                           # Integer: Hexadecimal (255 in decimal)
+  octal_number: 0644                         # Integer: Octal (420 in decimal)
+
+# Boolean types
+boolean_values:
+  boolean_true: true                         # Boolean: True value
+  boolean_false: false                       # Boolean: False value
+  yes_value: yes                             # Boolean: Alternative true (yes)
+  no_value: no                               # Boolean: Alternative false (no)
+  on_value: on                               # Boolean: Alternative true (on)
+  off_value: off                             # Boolean: Alternative false (off)
+
+# ============================================
+# COLLECTIONS: ARRAYS/LISTS
+# ============================================
+
+# Array/List - Block style (hyphen notation)
+features:                                    # Array: List of strings
+  - authentication
+  - authorization
+  - payment_processing
+  - analytics
+  - reporting
+
+# Array/List - Inline style (square brackets)
+environments: [development, staging, production, testing]  # Array: Inline list
+
+# Array of mixed data types
+mixed_array:                                 # Array: Mixed types (strings, numbers, booleans)
+  - "string_value"
+  - 42
+  - 3.14
+  - true
+  - null
+
+# Array of arrays (nested arrays)
+matrix:                                      # Array: Two-dimensional array
+  - [1, 2, 3]
+  - [4, 5, 6]
+  - [7, 8, 9]
+
+# ============================================
+# COLLECTIONS: DICTIONARIES/MAPS
+# ============================================
+
+# Dictionary/Map - Block style
+server_config:                               # Dictionary: Key-value pairs
+  host: 0.0.0.0
+  port: 8080
+  timeout: 30.5
+  ssl_enabled: true
+  max_connections: 1000
+
+# Dictionary - Inline style (curly braces)
+quick_config: { host: localhost, port: 3000, debug: false }  # Dictionary: Inline map
+
+# Nested dictionaries (multi-level)
+database:                                    # Dictionary: Nested structure
+  primary:
+    engine: mysql
+    host: db-primary.example.com
+    port: 3306
+    credentials:
+      username: admin
+      password: securepass123
+      use_ssl: true
+  replica:
+    engine: mysql
+    host: db-replica.example.com
+    port: 3306
+    credentials:
+      username: readonly
+      password: readonlypass
+      use_ssl: true
+
+# ============================================
+# COMPLEX STRUCTURES: ARRAY OF DICTIONARIES
+# ============================================
+
+# Array of objects/dictionaries
+users:                                       # Array: List of dictionaries
+  - name: John Doe
+    email: john@example.com
+    role: admin
+    active: true
+    permissions:
+      - read
+      - write
+      - delete
+  - name: Jane Smith
+    email: jane@example.com
+    role: user
+    active: true
+    permissions:
+      - read
+  - name: Bob Johnson
+    email: bob@example.com
+    role: guest
+    active: false
+    permissions: []
+
+# API endpoints configuration
+api_endpoints:                               # Array: Complex nested structures
+  - path: /api/v1/users
+    method: GET
+    authentication: required
+    rate_limit: 100
+    handlers:
+      - validate_request
+      - check_permissions
+      - process_data
+  - path: /api/v1/users
+    method: POST
+    authentication: required
+    rate_limit: 50
+    handlers:
+      - validate_request
+      - validate_data
+      - create_user
+
+# ============================================
+# MIXED COMPLEX STRUCTURES
+# ============================================
+
+# Configuration with all types combined
+monitoring:                                  # Dictionary: Complex nested structure
+  enabled: true                              # Boolean
+  interval: 60                               # Integer (seconds)
+  threshold: 85.5                            # Float (percentage)
+  alert_channels:                            # Array of strings
+    - email
+    - slack
+    - sms
+  metrics:                                   # Dictionary
+    cpu:
+      enabled: true
+      threshold: 80.0
+      tags: [production, critical]          # Array within dictionary
+    memory:
+      enabled: true
+      threshold: 90.0
+      tags: [production, critical]
+    disk:
+      enabled: false
+      threshold: null
+      tags: []
+  notification_recipients:                   # Array of dictionaries
+    - name: DevOps Team
+      email: devops@example.com
+      priority: high
+    - name: On-Call Engineer
+      email: oncall@example.com
+      priority: critical
+
+# Cache configuration
+cache:                                       # Dictionary: More complex structure
+  enabled: true
+  strategy: redis
+  ttl: 3600                                  # Time-to-live in seconds
+  servers:                                   # Array of dictionaries
+    - host: cache-01.example.com
+      port: 6379
+      weight: 1
+      health_check: true
+    - host: cache-02.example.com
+      port: 6379
+      weight: 1
+      health_check: true
+  fallback:                                  # Nested dictionary
+    enabled: false
+    strategy: null
+
+# ============================================
+# ADVANCED FEATURES
+# ============================================
+
+# Reusable anchors and aliases (YAML advanced feature)
+# Define reusable values
+defaults: &default_settings                  # Anchor: Define reusable block
+  timeout: 30
+  retries: 3
+  ssl: true
+
+# Use the anchor in other sections
+service_a:                                   # Dictionary: Reference to anchor
+  <<: *default_settings                      # Merge key: Include anchor content
+  name: service-a
+  port: 8080
+
+service_b:                                   # Dictionary: Reference to anchor
+  <<: *default_settings
+  name: service-b
+  port: 8081
