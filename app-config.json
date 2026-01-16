@@ -69,8 +69,8 @@
       "host": "db-primary.example.com",
       "port": 3306,
       "credentials": {
-        "username": "admin",
-        "password": "securepass123",
+        "username": "${DB_PRIMARY_USERNAME}",
+        "password": "${DB_PRIMARY_PASSWORD}",
         "use_ssl": true
       }
     },
@@ -79,8 +79,8 @@
       "host": "db-replica.example.com",
       "port": 3306,
       "credentials": {
-        "username": "readonly",
-        "password": "readonlypass",
+        "username": "${DB_REPLICA_USERNAME}",
+        "password": "${DB_REPLICA_PASSWORD}",
         "use_ssl": true
       }
     }
@@ -88,7 +88,7 @@
   "users": [
     {
       "name": "John Doe",
-      "email": "john@example.com",
+      "email": "${USER_1_EMAIL}",
       "role": "admin",
       "active": true,
       "permissions": [
@@ -99,7 +99,7 @@
     },
     {
       "name": "Jane Smith",
-      "email": "jane@example.com",
+      "email": "${USER_2_EMAIL}",
       "role": "user",
       "active": true,
       "permissions": [
@@ -108,7 +108,7 @@
     },
     {
       "name": "Bob Johnson",
-      "email": "bob@example.com",
+      "email": "${USER_3_EMAIL}",
       "role": "guest",
       "active": false,
       "permissions": []
@@ -173,12 +173,12 @@
     "notification_recipients": [
       {
         "name": "DevOps Team",
-        "email": "devops@example.com",
+        "email": "${NOTIFICATION_EMAIL_1}",
         "priority": "high"
       },
       {
         "name": "On-Call Engineer",
-        "email": "oncall@example.com",
+        "email": "${NOTIFICATION_EMAIL_2}",
         "priority": "critical"
       }
     ]

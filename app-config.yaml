@@ -86,22 +86,24 @@ server_config:                               # Dictionary: Key-value pairs
 quick_config: { host: localhost, port: 3000, debug: false }  # Dictionary: Inline map
 
 # Nested dictionaries (multi-level)
+# SECURITY NOTE: Never store passwords or secrets in plain text!
+# Use environment variables or secrets management tools (e.g., HashiCorp Vault, AWS Secrets Manager)
 database:                                    # Dictionary: Nested structure
   primary:
     engine: mysql
     host: db-primary.example.com
     port: 3306
     credentials:
-      username: admin
-      password: securepass123
+      username: ${DB_PRIMARY_USERNAME}       # String: Environment variable reference
+      password: ${DB_PRIMARY_PASSWORD}        # String: Environment variable for password (NEVER hardcode!)
       use_ssl: true
   replica:
     engine: mysql
     host: db-replica.example.com
     port: 3306
     credentials:
-      username: readonly
-      password: readonlypass
+      username: ${DB_REPLICA_USERNAME}       # String: Environment variable reference
+      password: ${DB_REPLICA_PASSWORD}        # String: Environment variable for password (NEVER hardcode!)
       use_ssl: true
 
 # ============================================
@@ -109,9 +111,10 @@ database:                                    # Dictionary: Nested structure
 # ============================================
 
 # Array of objects/dictionaries
-users:                                       # Array: List of dictionaries
+# NOTE: In production, user data should come from a database, not config files
+users:                                       # Array: List of dictionaries (example data only)
   - name: John Doe
-    email: john@example.com
+    email: ${USER_1_EMAIL}                   # String: Environment variable (protects PII)
     role: admin
     active: true
     permissions:
@@ -119,13 +122,13 @@ users:                                       # Array: List of dictionaries
       - write
       - delete
   - name: Jane Smith
-    email: jane@example.com
+    email: ${USER_2_EMAIL}                   # String: Environment variable (protects PII)
     role: user
     active: true
     permissions:
       - read
   - name: Bob Johnson
-    email: bob@example.com
+    email: ${USER_3_EMAIL}                   # String: Environment variable (protects PII)
     role: guest
     active: false
     permissions: []
@@ -177,10 +180,10 @@ monitoring:                                  # Dictionary: Complex nested struct
       tags: []
   notification_recipients:                   # Array of dictionaries
     - name: DevOps Team
-      email: devops@example.com
+      email: ${NOTIFICATION_EMAIL_1}         # String: Environment variable (protects contact info)
       priority: high
     - name: On-Call Engineer
-      email: oncall@example.com
+      email: ${NOTIFICATION_EMAIL_2}        # String: Environment variable (protects contact info)
       priority: critical
 
 # Cache configuration
